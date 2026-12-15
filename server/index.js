@@ -2,6 +2,7 @@ import 'dotenv/config';
 import cors from 'cors';
 import express from 'express';
 import mongoose from 'mongoose';
+import projectRoutes from './routes/projectRoutes.js';
 
 const { MONGODB_URI, PORT = 5000 } = process.env;
 
@@ -13,6 +14,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/projects', projectRoutes);
 
 app.get('/api/health', (_req, res) => {
   const database = mongoose.connection.readyState === 1 ? 'Connected' : 'Disconnected';
